@@ -54,7 +54,7 @@ if len(sys.argv) == 2:
 elif len(sys.argv) == 3:
     # Additional argument provided, PrusaSlicer adds the filename to the end of our arguments
     gcode_file = sys.argv[2]
-    # Check inclusion mask is sfive binary digits with at least one 1
+    # Check inclusion mask is five binary digits with at least one 1
     inclusion_mask_given = sys.argv[1]
     if re.fullmatch(r'[01]{5}', inclusion_mask_given) and '1' in inclusion_mask_given:
         inclusion_mask = inclusion_mask_given
@@ -188,5 +188,5 @@ for line in lines:
 with open(gcode_file, "w") as f:
     f.writelines(output_lines)
 
-print(f"Sucessfully updated purge line position.")
+print(f"Successfully updated purge line position.")
 input("Press Enter to continue...")
